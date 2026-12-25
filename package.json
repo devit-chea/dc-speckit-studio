@@ -39,7 +39,7 @@
     "dump-cli": "pnpm --filter @speckit-studio/specify-cli dump-cli"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^26.6.12",
     "pm2": "^7.1.2",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
