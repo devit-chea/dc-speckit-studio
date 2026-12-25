@@ -28,7 +28,7 @@
     "@stylexjs/stylex": "^0.19.2",
     "elkjs": "^0.12.2",
     "lucide-react": "^0.511.0",
-    "mermaid": "^12.3.0",
+    "mermaid": "^13.0.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "zustand": "^5.1.0"
