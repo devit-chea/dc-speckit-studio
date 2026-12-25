@@ -1,0 +1,42 @@
+{
+  "name": "speckit-web",
+  "private": true,
+  "version": "0.2.0",
+  "description": "React + Vite web dashboard for speckit-rest built with the Astryx design system",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/cli": "^0.7.17",
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
+    "@dagrejs/dagre": "3.1.4",
+    "@pierre/diffs": "^1.7.3",
+    "@pierre/trees": "^1.3.0",
+    "@speckit-studio/agent-chat-ui": "workspace:*",
+    "@speckit-studio/canvas-graph": "workspace:*",
+    "@speckit-studio/client": "workspace:*",
+    "@speckit-studio/contracts": "workspace:*",
+    "@stylexjs/stylex": "^0.19.2",
+    "elkjs": "^0.12.2",
+    "lucide-react": "^0.511.0",
+    "mermaid": "^12.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "speckit-mcp",
+  "version": "0.2.0",
+  "description": "Read/write Model Context Protocol (MCP) server backed by speckit-rest",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "speckit-mcp": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": ["dist", "skills"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "deploy:sandbox": "node scripts/deploy-sandbox.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@speckit-studio/client": "workspace:*",
+    "@speckit-studio/contracts": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "speckit-erd": "workspace:*",
+    "speckit-rest": "workspace:*"
+  }
+}

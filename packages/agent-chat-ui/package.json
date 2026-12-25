@@ -1,0 +1,42 @@
+{
+  "name": "@speckit-studio/agent-chat-ui",
+  "version": "0.1.0",
+  "description": "Generic, domain-agnostic agent chat composer UI and headless core primitives",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": ["dist"],
+  "peerDependencies": {
+    "@astryxdesign/core": ">=0.7.0",
+    "lucide-react": ">=0.400.0",
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/core": "^0.7.17",
+    "@astryxdesign/theme-neutral": "^0.7.17",
+    "@types/react": "^19.1.2",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"const fs = require('node:fs'); fs.copyFileSync('src/styles.css', 'dist/styles.css');\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

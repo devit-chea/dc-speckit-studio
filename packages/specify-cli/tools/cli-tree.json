@@ -1,0 +1,2734 @@
+[
+ {
+  "path": [
+   "artifact",
+   "info"
+  ],
+  "params": [
+   {
+    "name": "name",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "json_flag",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "kind",
+    "kind": "option",
+    "opts": [
+     "--kind"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "artifact",
+   "list"
+  ],
+  "params": [
+   {
+    "name": "json_flag",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "artifact",
+   "lookup"
+  ],
+  "params": [
+   {
+    "name": "lookup_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "json_flag",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "bundle_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "integration",
+    "kind": "option",
+    "opts": [
+     "--integration"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "refresh",
+    "kind": "option",
+    "opts": [
+     "--refresh"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "version",
+    "kind": "option",
+    "opts": [
+     "--version"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "build"
+  ],
+  "params": [
+   {
+    "name": "path",
+    "kind": "option",
+    "opts": [
+     "--path"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "output",
+    "kind": "option",
+    "opts": [
+     "--output"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "catalog",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "url",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "policy",
+    "kind": "option",
+    "opts": [
+     "--policy"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "priority",
+    "kind": "option",
+    "opts": [
+     "--priority"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "source_id",
+    "kind": "option",
+    "opts": [
+     "--id"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "catalog",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "bundle",
+   "catalog",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "id_or_url",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "info"
+  ],
+  "params": [
+   {
+    "name": "bundle_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "as_json",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "versions",
+    "kind": "option",
+    "opts": [
+     "--versions"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "init"
+  ],
+  "params": [
+   {
+    "name": "bundle",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "integration",
+    "kind": "option",
+    "opts": [
+     "--integration"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "install"
+  ],
+  "params": [
+   {
+    "name": "bundle_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "integration",
+    "kind": "option",
+    "opts": [
+     "--integration"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "refresh",
+    "kind": "option",
+    "opts": [
+     "--refresh"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "version",
+    "kind": "option",
+    "opts": [
+     "--version"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "list"
+  ],
+  "params": [
+   {
+    "name": "as_json",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "bundle_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "search"
+  ],
+  "params": [
+   {
+    "name": "query",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "as_json",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "update"
+  ],
+  "params": [
+   {
+    "name": "bundle_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "all_bundles",
+    "kind": "option",
+    "opts": [
+     "--all"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "integration",
+    "kind": "option",
+    "opts": [
+     "--integration"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "bundle",
+   "validate"
+  ],
+  "params": [
+   {
+    "name": "path",
+    "kind": "option",
+    "opts": [
+     "--path"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "check"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "event",
+   "run"
+  ],
+  "params": [
+   {
+    "name": "command_name",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "event_name",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "timeout",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "extension",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "dev",
+    "kind": "option",
+    "opts": [
+     "--dev"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "from_url",
+    "kind": "option",
+    "opts": [
+     "--from"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "priority",
+    "kind": "option",
+    "opts": [
+     "--priority"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "version",
+    "kind": "option",
+    "opts": [
+     "--version"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "catalog",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "url",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "name",
+    "kind": "option",
+    "opts": [
+     "--name"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "priority",
+    "kind": "option",
+    "opts": [
+     "--priority"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "install_allowed",
+    "kind": "option",
+    "opts": [
+     "--install-allowed"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "description",
+    "kind": "option",
+    "opts": [
+     "--description"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "catalog",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "extension",
+   "catalog",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "name",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "disable"
+  ],
+  "params": [
+   {
+    "name": "extension",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "enable"
+  ],
+  "params": [
+   {
+    "name": "extension",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "info"
+  ],
+  "params": [
+   {
+    "name": "extension",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "versions",
+    "kind": "option",
+    "opts": [
+     "--versions"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "list"
+  ],
+  "params": [
+   {
+    "name": "available",
+    "kind": "option",
+    "opts": [
+     "--available"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "all_extensions",
+    "kind": "option",
+    "opts": [
+     "--all"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "extension",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "keep_config",
+    "kind": "option",
+    "opts": [
+     "--keep-config"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "search"
+  ],
+  "params": [
+   {
+    "name": "query",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "tag",
+    "kind": "option",
+    "opts": [
+     "--tag"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "author",
+    "kind": "option",
+    "opts": [
+     "--author"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "verified",
+    "kind": "option",
+    "opts": [
+     "--verified"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "set-priority"
+  ],
+  "params": [
+   {
+    "name": "extension",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "priority",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "extension",
+   "update"
+  ],
+  "params": [
+   {
+    "name": "extension",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "init"
+  ],
+  "params": [
+   {
+    "name": "project_name",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "script_type",
+    "kind": "option",
+    "opts": [
+     "--script"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "ignore_agent_tools",
+    "kind": "option",
+    "opts": [
+     "--ignore-agent-tools"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "here",
+    "kind": "option",
+    "opts": [
+     "--here"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "allow_symlinks",
+    "kind": "option",
+    "opts": [
+     "--allow-symlinks"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "non_interactive",
+    "kind": "option",
+    "opts": [
+     "--non-interactive"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "skip_tls",
+    "kind": "option",
+    "opts": [
+     "--skip-tls"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "debug",
+    "kind": "option",
+    "opts": [
+     "--debug"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "github_token",
+    "kind": "option",
+    "opts": [
+     "--github-token"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "offline",
+    "kind": "option",
+    "opts": [
+     "--offline"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "preset",
+    "kind": "option",
+    "opts": [
+     "--preset"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "integration",
+    "kind": "option",
+    "opts": [
+     "--integration"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "integration_options",
+    "kind": "option",
+    "opts": [
+     "--integration-options"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "extensions",
+    "kind": "option",
+    "opts": [
+     "--extension"
+    ],
+    "flag": false,
+    "multiple": true,
+    "required": false
+   },
+   {
+    "name": "trust_extension_urls",
+    "kind": "option",
+    "opts": [
+     "--trust-extension-urls"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "trust_integration",
+    "kind": "option",
+    "opts": [
+     "--trust-integration"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "catalog",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "url",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "name",
+    "kind": "option",
+    "opts": [
+     "--name"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "catalog",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "integration",
+   "catalog",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "index",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "info"
+  ],
+  "params": [
+   {
+    "name": "integration_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "versions",
+    "kind": "option",
+    "opts": [
+     "--versions"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "install"
+  ],
+  "params": [
+   {
+    "name": "key",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "script",
+    "kind": "option",
+    "opts": [
+     "--script"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "integration_options",
+    "kind": "option",
+    "opts": [
+     "--integration-options"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "trust_integration",
+    "kind": "option",
+    "opts": [
+     "--trust-integration"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "list"
+  ],
+  "params": [
+   {
+    "name": "catalog",
+    "kind": "option",
+    "opts": [
+     "--catalog"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "scaffold"
+  ],
+  "params": [
+   {
+    "name": "key",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "integration_type",
+    "kind": "option",
+    "opts": [
+     "--type"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "search"
+  ],
+  "params": [
+   {
+    "name": "query",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "tag",
+    "kind": "option",
+    "opts": [
+     "--tag"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "author",
+    "kind": "option",
+    "opts": [
+     "--author"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "status"
+  ],
+  "params": [
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "switch"
+  ],
+  "params": [
+   {
+    "name": "target",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "script",
+    "kind": "option",
+    "opts": [
+     "--script"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "refresh_shared_infra",
+    "kind": "option",
+    "opts": [
+     "--refresh-shared-infra"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "integration_options",
+    "kind": "option",
+    "opts": [
+     "--integration-options"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "trust_integration",
+    "kind": "option",
+    "opts": [
+     "--trust-integration"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "uninstall"
+  ],
+  "params": [
+   {
+    "name": "key",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "upgrade"
+  ],
+  "params": [
+   {
+    "name": "key",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "script",
+    "kind": "option",
+    "opts": [
+     "--script"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "integration_options",
+    "kind": "option",
+    "opts": [
+     "--integration-options"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "trust_integration",
+    "kind": "option",
+    "opts": [
+     "--trust-integration"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "integration",
+   "use"
+  ],
+  "params": [
+   {
+    "name": "key",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "mcp"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "preset",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "preset_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "from_url",
+    "kind": "option",
+    "opts": [
+     "--from"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "dev",
+    "kind": "option",
+    "opts": [
+     "--dev"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "priority",
+    "kind": "option",
+    "opts": [
+     "--priority"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "version",
+    "kind": "option",
+    "opts": [
+     "--version"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "catalog",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "url",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "name",
+    "kind": "option",
+    "opts": [
+     "--name"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "priority",
+    "kind": "option",
+    "opts": [
+     "--priority"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "install_allowed",
+    "kind": "option",
+    "opts": [
+     "--install-allowed"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "description",
+    "kind": "option",
+    "opts": [
+     "--description"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "catalog",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "preset",
+   "catalog",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "name",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "disable"
+  ],
+  "params": [
+   {
+    "name": "preset_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "enable"
+  ],
+  "params": [
+   {
+    "name": "preset_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "info"
+  ],
+  "params": [
+   {
+    "name": "preset_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "versions",
+    "kind": "option",
+    "opts": [
+     "--versions"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "list"
+  ],
+  "params": [
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "preset_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "resolve"
+  ],
+  "params": [
+   {
+    "name": "template_name",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "search"
+  ],
+  "params": [
+   {
+    "name": "query",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "tag",
+    "kind": "option",
+    "opts": [
+     "--tag"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "author",
+    "kind": "option",
+    "opts": [
+     "--author"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "set-priority"
+  ],
+  "params": [
+   {
+    "name": "preset_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "priority",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "preset",
+   "update"
+  ],
+  "params": [
+   {
+    "name": "preset_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "from_url",
+    "kind": "option",
+    "opts": [
+     "--from"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "dev",
+    "kind": "option",
+    "opts": [
+     "--dev"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "priority",
+    "kind": "option",
+    "opts": [
+     "--priority"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "self",
+   "check"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "self",
+   "upgrade"
+  ],
+  "params": [
+   {
+    "name": "dry_run",
+    "kind": "option",
+    "opts": [
+     "--dry-run"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "tag",
+    "kind": "option",
+    "opts": [
+     "--tag"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "version"
+  ],
+  "params": [
+   {
+    "name": "features",
+    "kind": "option",
+    "opts": [
+     "--features"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "source",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "dev",
+    "kind": "option",
+    "opts": [
+     "--dev"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "from_url",
+    "kind": "option",
+    "opts": [
+     "--from"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "version",
+    "kind": "option",
+    "opts": [
+     "--version"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "catalog",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "url",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "name",
+    "kind": "option",
+    "opts": [
+     "--name"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "catalog",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "workflow",
+   "catalog",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "index",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "definition"
+  ],
+  "params": [
+   {
+    "name": "run_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "disable"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "enable"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "function",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "function_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "dev",
+    "kind": "option",
+    "opts": [
+     "--dev"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "from_url",
+    "kind": "option",
+    "opts": [
+     "--from"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "function",
+   "list"
+  ],
+  "params": [
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "function",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "function_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "info"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "versions",
+    "kind": "option",
+    "opts": [
+     "--versions"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "workflow",
+   "overlay",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "source",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "priority",
+    "kind": "option",
+    "opts": [
+     "--priority"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "overlay",
+   "disable"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "overlay_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "overlay",
+   "enable"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "overlay_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "overlay",
+   "list"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "overlay",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "overlay_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "overlay",
+   "set-priority"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "overlay_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "priority",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "resolve"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "resume"
+  ],
+  "params": [
+   {
+    "name": "run_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "input_values",
+    "kind": "option",
+    "opts": [
+     "--input",
+     "-i"
+    ],
+    "flag": false,
+    "multiple": true,
+    "required": false
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "run"
+  ],
+  "params": [
+   {
+    "name": "source",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "input_values",
+    "kind": "option",
+    "opts": [
+     "--input",
+     "-i"
+    ],
+    "flag": false,
+    "multiple": true,
+    "required": false
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "search"
+  ],
+  "params": [
+   {
+    "name": "query",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "tag",
+    "kind": "option",
+    "opts": [
+     "--tag"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "author",
+    "kind": "option",
+    "opts": [
+     "--author"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "status"
+  ],
+  "params": [
+   {
+    "name": "run_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "json_output",
+    "kind": "option",
+    "opts": [
+     "--json"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "step_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "dev",
+    "kind": "option",
+    "opts": [
+     "--dev"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "from_url",
+    "kind": "option",
+    "opts": [
+     "--from"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "force",
+    "kind": "option",
+    "opts": [
+     "--force"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   },
+   {
+    "name": "version",
+    "kind": "option",
+    "opts": [
+     "--version"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "catalog",
+   "add"
+  ],
+  "params": [
+   {
+    "name": "url",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "name",
+    "kind": "option",
+    "opts": [
+     "--name"
+    ],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "catalog",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "catalog",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "index",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "info"
+  ],
+  "params": [
+   {
+    "name": "step_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   },
+   {
+    "name": "versions",
+    "kind": "option",
+    "opts": [
+     "--versions"
+    ],
+    "flag": true,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "list"
+  ],
+  "params": []
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "remove"
+  ],
+  "params": [
+   {
+    "name": "step_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": true
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "step",
+   "search"
+  ],
+  "params": [
+   {
+    "name": "query",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ },
+ {
+  "path": [
+   "workflow",
+   "update"
+  ],
+  "params": [
+   {
+    "name": "workflow_id",
+    "kind": "argument",
+    "opts": [],
+    "flag": false,
+    "multiple": false,
+    "required": false
+   }
+  ]
+ }
+]

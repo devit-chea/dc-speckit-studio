@@ -1,0 +1,43 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+minimumReleaseAgeExclude:
+  - "@scalar/client-side-rendering@0.4.25"
+  - "@scalar/fastify-api-reference@1.85.0"
+  - "@scalar/helpers@0.20.1"
+  - "@scalar/json-magic@0.23.1"
+  - "@scalar/schemas@0.21.0"
+  - "@scalar/types@0.33.0"
+  - "@astryxdesign/*"
+  - "@nestjs/authorization@1.0.0"
+  - "@nestjs/authentication@1.0.0"
+  - "@isaacs/nonrecursive-glob-match@1.1.8"
+  - minimatch@11.0.18
+allowBuilds:
+  esbuild: true
+  better-sqlite3: true
+  "@astryxdesign/cli": true
+  "@astryxdesign/core": true
+  # Kokoro local TTS dependencies (native ONNX runtime, image helper, protobuf codegen).
+  onnxruntime-node: true
+  sharp: true
+  protobufjs: true
+overrides:
+  # drizzle-kit@0.31.11 still declares the deprecated, unused @esbuild-kit/esm-loader,
+  # which transitively pulls in vulnerable esbuild@0.18.20 (GHSA-67mh-4wv8-2f99).
+  "drizzle-kit>@esbuild-kit/esm-loader": "-"
+  # Force patched cross-spawn>=7.1.0 for GHSA-ghv9-86vm-4v8m (Windows batch command injection).
+  "cross-spawn@7": "^7.1.2"
+  # Force patched ws>=8.23.0 for GHSA-37g9-w4hg-h9qr (pm2@7.1.2 pins ws@8.21.0).
+  "ws@8": "^8.23.1"
+  # Dependabot remediation: transitive deps pinned to vulnerable versions by upstream.
+  # tar: onnxruntime-node@1.21.0 (transitive via @huggingface/transformers@3.8.1) declares ^7.0.1.
+  "tar": "^8.1.9"
+  # sharp: @huggingface/transformers@3.8.1 declares ^0.34.1.
+  "sharp": "^0.35.6"
+  # css-what: @astryxdesign/cli@0.7.17 -> linkedom@0.18.15 -> css-select@7.0.0 declares ^8.0.0.
+  "css-what": "^8.1.0"
+  # minimatch: @nestjs/cli@12.0.15 declares 11.0.9.
+  "minimatch@11": "^11.0.18"
+  # semver: pm2@7.1.2 declares 7.7.2.
+  "semver@7": "^7.8.6"

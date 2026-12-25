@@ -1,0 +1,28 @@
+{
+  "name": "speckit-sandbox",
+  "version": "0.1.0",
+  "description": "Localhost HTTP service and CLI for managing Docker Sandboxes (sbx) in Spec Kit Studio",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "speckit-sandbox": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@speckit-studio/sandbox-sdk": "workspace:*",
+    "@speckit-studio/contracts": "workspace:*",
+    "fastify": "^5.12.8"
+  }
+}

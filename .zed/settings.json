@@ -1,0 +1,17 @@
+// Project-level Zed settings. See https://zed.dev/docs/configuring-zed
+{
+  // Overrides Zed's default list, so the defaults are repeated here.
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/.jj",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+    "**/node_modules",
+    "**/dist"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@speckit-studio/sandbox-sdk",
+  "version": "0.1.0",
+  "description": "Typed TypeScript SDK wrapping the Docker Sandboxes (sbx) CLI with zero shell execution",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

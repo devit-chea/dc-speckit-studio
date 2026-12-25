@@ -1,0 +1,48 @@
+{
+  "name": "speckit-studio",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Spec Kit Studio — local workspace for Spec-Driven Development (REST API, web dashboard, MCP, ACP, and sandboxes)",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 build && pnpm --filter speckit-mcp deploy:sandbox",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:live": "pnpm --filter @speckit-studio/specify-cli test:live",
+    "dev": "pnpm --filter @speckit-studio/contracts --filter @speckit-studio/canvas-graph --filter @speckit-studio/agent-chat-ui --filter @speckit-studio/client --filter @speckit-studio/sandbox-sdk --filter @speckit-studio/specify-cli --filter speckit-mcp build && pnpm --filter speckit-mcp deploy:sandbox && pnpm --parallel --filter speckit-rest --filter speckit-acp --filter speckit-sandbox --filter speckit-erd --filter speckit-system-design --filter speckit-ide --filter speckit-web dev",
+    "start": "pnpm build && pnpm --parallel --filter speckit-rest --filter speckit-acp --filter speckit-sandbox --filter speckit-erd --filter speckit-system-design --filter speckit-ide --filter speckit-web start",
+    "dev:rest": "pnpm --filter speckit-rest dev",
+    "dev:mcp": "pnpm --filter speckit-mcp dev",
+    "dev:acp": "pnpm --filter speckit-acp dev",
+    "dev:sandbox": "pnpm --filter speckit-sandbox dev",
+    "dev:erd": "pnpm --filter speckit-erd dev",
+    "dev:system-design": "pnpm --filter speckit-system-design dev",
+    "dev:ide": "pnpm --filter speckit-ide dev",
+    "dev:web": "pnpm --filter speckit-web dev",
+    "start:rest": "pnpm --filter speckit-rest start",
+    "start:mcp": "pnpm --filter speckit-mcp start",
+    "start:acp": "pnpm --filter speckit-acp start",
+    "start:sandbox": "pnpm --filter speckit-sandbox start",
+    "start:erd": "pnpm --filter speckit-erd start",
+    "start:system-design": "pnpm --filter speckit-system-design start",
+    "start:ide": "pnpm --filter speckit-ide start",
+    "pm2:start": "pnpm build && (pm2 delete ecosystem.config.cjs || true) && pm2 start ecosystem.config.cjs",
+    "pm2:restart": "pnpm build && (pm2 delete ecosystem.config.cjs || true) && pm2 start ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop ecosystem.config.cjs",
+    "pm2:delete": "pm2 delete ecosystem.config.cjs",
+    "pm2:status": "pm2 status",
+    "pm2:logs": "pm2 logs",
+    "dump-cli": "pnpm --filter @speckit-studio/specify-cli dump-cli"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "pm2": "^7.1.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

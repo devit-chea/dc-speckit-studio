@@ -1,0 +1,1908 @@
+@layer reset, astryx-base, app;
+
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+@layer app {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  /*
+   * Themed scrollbars, app-wide.
+   *
+   * On Chromium/WebKit (especially macOS overlay scrollbars), setting
+   * `scrollbar-color` or `scrollbar-width` disables `::-webkit-scrollbar` and
+   * hands painting back to macOS's native overlay animator, which flashes every
+   * scrollable pane's native scrollbar for ~1s whenever `color-scheme` or
+   * `scrollbar-color` changes on theme toggle. Using `::-webkit-scrollbar` with
+   * `scrollbar-color: auto` keeps scrollbars token-themed and completely free
+   * of theme-switch flashes while preserving `scrollbar-width: none` overrides.
+   */
+  @supports selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: auto;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /*
+     * Auto-hide: the thumb is transparent until its scroll region is hovered. Only
+     * the colour changes, never the width, and the gutter stays reserved (below), so
+     * revealing the thumb causes no layout shift.
+     */
+    ::-webkit-scrollbar-thumb {
+      background-color: transparent;
+      border-radius: var(--radius-full);
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+
+    :hover::-webkit-scrollbar-thumb {
+      background-color: var(--color-border-emphasized);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: light-dark(var(--color-text-disabled), var(--color-icon-secondary));
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+
+  /* Firefox fallback: same auto-hide via colour only; `thin` width never changes. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    :hover {
+      scrollbar-color: var(--color-border-emphasized) transparent;
+    }
+  }
+
+  /*
+   * Reserve the scrollbar's space up front in every scroll region, so content does
+   * not jump sideways when a scrollbar appears or disappears. Regions that never
+   * scroll use `overflow: clip`, which scrollbar-gutter ignores, so they gain no gap.
+   * Exclude AppShell's sidenav panel: it keeps `overflow: auto` even though SideNav
+   * fills 100% height and scrolls its own inner list, so a gutter there becomes a
+   * dead 8px strip pushing SideNav and its resize handle away from the main surface.
+   */
+  .astryx-layout-content,
+  .astryx-layout-panel:not(.astryx-app-shell-sidenav),
+  .astryx-scrollable-area,
+  .astryx-stack-item[data-size="fill"] {
+    scrollbar-gutter: stable;
+  }
+
+  /*
+   * "Wide" chat width: Astryx's chat layout offers an 800px column or the full area.
+   * Wide uses the full-area mode and pads the layout root in to a centered column, so
+   * the messages and the docked message box share it and the scrollbar stays at the edge.
+   */
+  .astryx-chat-layout.sk-chat-wide {
+    padding-inline: max(0px, calc((100% - 1040px) / 2));
+  }
+
+  /* The chat column is centered: reserve both edges so it stays exactly centered. */
+  .astryx-chat-layout {
+    scrollbar-gutter: stable both-edges;
+  }
+
+  /*
+   * Clip vertical overflow at the message list boundary so a collapsing TreeList's exit-hold
+   * negative margin-block-end cannot keep ChatLayout's scrollHeight inflated while messageArea
+   * shrinks — which otherwise strands the sticky bottom composer dock mid-viewport until unmount.
+   */
+  .astryx-chat-message-list {
+    overflow-y: clip;
+  }
+
+  /*
+   * Align both conversation edges (assistant side on the left, user bubbles on the right)
+   * with the docked composer column instead of stacking ChatMessageList's inner inline padding
+   * on top of ChatLayout's column padding.
+   */
+  .astryx-chat-layout[data-density="spacious"] .astryx-chat-message-list > div {
+    padding-inline: 0;
+  }
+
+  .astryx-chat-layout[data-density="balanced"] .astryx-chat-message-list > div {
+    padding-inline: var(--spacing-3);
+  }
+
+  /*
+   * Assistant prose, thinking disclosures, and tool call groups sit inside ghost bubbles alongside
+   * ChatMessage's unpadded name/metadata slots; drop ghost inline padding so reply text, tool calls,
+   * sender name, and metadata share one flush edge on both sides.
+   */
+  .astryx-chat-message-bubble[data-variant="ghost"] {
+    padding-inline: 0;
+  }
+
+  /*
+   * Turn-level wrapper for flow-based windowing and CSS layout/style containment on
+   * completed historical turns. Keeps siblings in normal flex flow so Astryx
+   * useAnimatedLayout glides and ChatLayout ResizeObserver auto-follow stay intact.
+   */
+  .sk-turn-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    min-width: 0;
+    width: 100%;
+  }
+
+  .astryx-chat-message-list[data-density="compact"] .sk-turn-item {
+    gap: var(--spacing-2);
+  }
+
+  .sk-turn-item[data-turn-live="false"] {
+    contain: style;
+  }
+
+  .sk-turn-spacer {
+    flex-shrink: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  /*
+   * Sidebar chat rows (the only size="sm" side-nav items, ProjectSessionNavItems) fade and
+   * slide in when they first appear: on load, on a new chat, on "Show more". SideNavItem
+   * takes no className, so its data attribute is the hook. Runs once per mounted row.
+   */
+  /*
+   * A side-nav item's nested group is a one-column grid (for its expand animation) whose
+   * implicit `auto` column grows to the longest unwrapped child label. In a narrow sidebar
+   * that pushes chat rows past the edge: no ellipsis, and the ⋮ actions are clipped away.
+   * Capping the column at the group's width lets each label truncate and keeps actions visible.
+   */
+  .astryx-side-nav [role="group"][id$="-children"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Match the `--spacing-1` gap between sibling chat rows so an expanded project pill and its first session pill don't touch. */
+  .astryx-side-nav [role="group"][id$="-children"][aria-hidden="false"] {
+    margin-block-start: var(--spacing-1);
+  }
+
+  /*
+   * The group's one grid cell is an inner wrapper holding the rows; spacing them there gives
+   * neighbouring chat rows a gap, so their hover and selected backgrounds don't merge.
+   * Indenting the group to the center of the parent project's icon (`--spacing-4`) lets a
+   * subtle vertical guide line run cleanly beside the nested sessions without cutting through
+   * their hover/selected pill backgrounds.
+   */
+  .astryx-side-nav [role="group"][id$="-children"] > div {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    margin-inline-start: var(--spacing-4);
+    padding-inline-start: var(--spacing-2);
+  }
+
+  .astryx-side-nav [role="group"][id$="-children"] > div::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: var(--spacing-1);
+    width: var(--border-width);
+    border-radius: var(--radius-full);
+    background-color: var(--color-border-emphasized);
+    pointer-events: none;
+  }
+
+  .astryx-side-nav [role="group"][id$="-children"][aria-hidden="true"] > div::before {
+    opacity: 0;
+  }
+
+  /* Nested rows sit inside the indented group, so replace Astryx's redundant inner depth indent. */
+  .astryx-side-nav [role="group"][id$="-children"] div.astryx-side-nav-item > :first-child {
+    padding-inline-start: var(--spacing-1);
+  }
+
+  .astryx-side-nav [role="group"][id$="-children"] button.astryx-side-nav-item {
+    padding-inline-start: var(--spacing-2);
+  }
+
+  .astryx-side-nav-item[data-size="sm"] {
+    animation: sk-nav-row-enter var(--duration-medium) var(--ease-entrance) both;
+  }
+
+  @keyframes sk-nav-row-enter {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing-1) * -1));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-side-nav-item[data-size="sm"] {
+      animation: none;
+    }
+  }
+
+  /*
+   * Keep sidebar row action controls (expand/collapse chevron, project ⋯/+ buttons, session ⋮ menu)
+   * hidden and non-clickable until the pointer hovers over that row — while preserving full-width
+   * labels at rest, keyboard accessibility (:focus-visible), open dropdown menus, and touchscreens.
+   * Excludes [popover] children so Astryx's portaled menus/tooltips are never collapsed on close.
+   */
+  @media (hover: hover) {
+    .astryx-side-nav div.astryx-side-nav-item > :not(:first-child):not([popover]) {
+      width: 0;
+      min-width: 0;
+      padding-inline: 0;
+      margin-inline-start: calc(var(--spacing-2) * -1);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-fast) var(--ease-standard);
+    }
+
+    .astryx-side-nav div.astryx-side-nav-item > :not(:first-child):not([popover]) * {
+      pointer-events: none;
+    }
+
+    .astryx-side-nav div.astryx-side-nav-item:hover > :not(:first-child):not([popover]),
+    .astryx-side-nav div.astryx-side-nav-item:has(:focus-visible) > :not(:first-child):not([popover]),
+    .astryx-side-nav
+      div.astryx-side-nav-item:has([aria-haspopup][aria-expanded="true"])
+      > :not(:first-child):not([popover]) {
+      width: revert-layer;
+      min-width: revert-layer;
+      padding-inline: revert-layer;
+      margin-inline-start: 0;
+      overflow: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .astryx-side-nav div.astryx-side-nav-item:hover > :not(:first-child):not([popover]) *,
+    .astryx-side-nav div.astryx-side-nav-item:has(:focus-visible) > :not(:first-child):not([popover]) *,
+    .astryx-side-nav
+      div.astryx-side-nav-item:has([aria-haspopup][aria-expanded="true"])
+      > :not(:first-child):not([popover])
+      * {
+      pointer-events: revert-layer;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .astryx-side-nav div.astryx-side-nav-item > :not(:first-child):not([popover]) {
+      transition: none;
+    }
+  }
+
+  /* Minimal raw monospace editor fill for Markdown/YAML editing */
+  .sk-raw-editor {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    padding: 16px 18px;
+    border: 0;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: inherit;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    tab-size: 2;
+  }
+
+  .sk-raw-editor--fill {
+    min-height: 0;
+  }
+
+  /* Constrain full-height split panes to their grid tracks so each pane scrolls independently. */
+  .sk-split-grid {
+    grid-auto-rows: minmax(0, 1fr);
+  }
+
+  .sk-split-grid > * {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* Subtle vertical gap when consecutive code/diagram blocks have no prose between them */
+  .sk-markdown-block + .sk-markdown-block {
+    margin-block-start: var(--spacing-3);
+  }
+
+  /* Rendered Mermaid diagram canvas inside Markdown & chat cards */
+  .sk-mermaid-canvas {
+    margin: 0;
+    width: 100%;
+    max-height: 480px;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-4);
+  }
+
+  .sk-mermaid-canvas svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Interactive pan-and-zoom canvas inside the expanded Mermaid dialog */
+  .sk-mermaid-viewport {
+    position: relative;
+    width: 100%;
+    height: 86dvh;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+    cursor: grab;
+    outline: none;
+    background-color: light-dark(var(--color-background-surface), var(--color-background-body));
+    background-image: radial-gradient(circle, var(--color-border) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Full page (Dialog variant="fullscreen"): no header, so the canvas is the whole viewport. */
+  .astryx-dialog[data-variant="fullscreen"] .sk-mermaid-viewport {
+    height: 100dvh;
+  }
+
+  /* Anchor for the controls floating over the canvas corners. */
+  .sk-mermaid-frame {
+    position: relative;
+  }
+
+  /* Fill parent flex/grid area when Mermaid canvas is embedded inside ERD Canvas mode. */
+  .sk-mermaid-frame--fill {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .sk-mermaid-viewport--fill {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .sk-mermaid-stage g[id^="entity-"],
+  .sk-mermaid-stage g.node,
+  .sk-mermaid-stage g.actor {
+    cursor: pointer;
+  }
+
+  .sk-mermaid-float {
+    position: absolute;
+    padding: var(--spacing-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-background-surface);
+    box-shadow: var(--shadow-high);
+  }
+
+  .sk-mermaid-float--bottom-end {
+    inset-block-end: var(--spacing-4);
+    inset-inline-end: var(--spacing-4);
+  }
+
+  .sk-mermaid-float--top-end {
+    inset-block-start: var(--spacing-4);
+    inset-inline-end: var(--spacing-4);
+  }
+
+  .sk-mermaid-viewport:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+  }
+
+  .sk-mermaid-viewport--dragging {
+    cursor: grabbing;
+  }
+
+  .sk-mermaid-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    transform-origin: 0 0;
+  }
+
+  /*
+   * Layer hint only while panning: a promoted layer is rasterized once and then stretched,
+   * so keeping it during zoom blurs the vector diagram. Panning never changes the scale.
+   */
+  .sk-mermaid-viewport--dragging .sk-mermaid-stage {
+    will-change: transform;
+  }
+
+  .sk-mermaid-stage svg {
+    display: block;
+    max-width: none;
+    text-rendering: geometricPrecision;
+  }
+
+  /* Smooth right-sidebar content entrance synchronized with LayoutPanel's collapsible glide. */
+  .sk-spec-canvas-enter {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    animation: sk-spec-canvas-enter var(--duration-medium) var(--ease-entrance) both;
+  }
+
+  @keyframes sk-spec-canvas-enter {
+    from {
+      opacity: 0;
+      transform: translateX(var(--spacing-3));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-spec-canvas-enter {
+      animation: none;
+    }
+  }
+
+  /* Circular surface badge for real harness SVG logos in chat avatars. */
+  .sk-harness-avatar {
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--color-background-surface);
+    border: var(--border-width) solid var(--color-border);
+  }
+
+  /*
+   * Give every Collapsible trigger comfortable hit/hover padding and rounded corners,
+   * matching Astryx's outset interactive rows: negative inline margin keeps the icon and
+   * label aligned with surrounding section content while the hover/focus pill extends cleanly
+   * into the container padding with breathing room on all four sides.
+   */
+  .astryx-collapsible-trigger {
+    width: calc(100% + var(--spacing-2) * 2);
+    margin-inline: calc(var(--spacing-2) * -1);
+    padding-inline: var(--spacing-2);
+    padding-block: var(--spacing-1-5);
+    border-radius: var(--radius-element);
+  }
+
+  /* Inside compact Cards (e.g. AgentPlan), keep the trigger inset within the card border. */
+  .astryx-card .astryx-collapsible-trigger {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  /* Compact collapsible bar inside user chat bubbles for injected system/context preambles. */
+  .sk-injected-context {
+    min-width: 0;
+    max-width: 100%;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-body);
+    overflow: hidden;
+  }
+
+  .sk-injected-context .astryx-collapsible {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sk-injected-context .astryx-collapsible-trigger {
+    width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+    padding-inline: var(--spacing-2);
+    padding-block: var(--spacing-1);
+    border-radius: 0;
+  }
+
+  .sk-injected-context .astryx-collapsible-trigger > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .sk-injected-context-body {
+    border-top: var(--border-width) solid var(--color-border);
+    padding: var(--spacing-2);
+    max-height: 220px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Structured answered agent-question and permission summaries inside chat Cards. */
+  .sk-resolved-question-card,
+  .sk-resolved-permission-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sk-resolved-question,
+  .sk-resolved-permission {
+    min-width: 0;
+  }
+
+  .sk-resolved-question .astryx-collapsible-trigger > span:last-child,
+  .sk-resolved-permission .astryx-collapsible-trigger > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .sk-resolved-question-answers,
+  .sk-resolved-permission-details {
+    border-top: var(--border-width) solid var(--color-border);
+    margin-top: var(--spacing-1);
+  }
+
+  .sk-resolved-permission-static-header {
+    min-height: var(--spacing-8);
+    padding-inline: var(--spacing-1);
+  }
+
+  .sk-permission-card {
+    min-width: 0;
+    max-width: 100%;
+    border-color: var(--color-border-warning);
+  }
+
+  .sk-permission-target-code {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font-family-code);
+    font-size: var(--text-supporting-size);
+    line-height: var(--text-supporting-leading);
+    color: var(--color-text-primary);
+  }
+
+  .sk-permission-actions {
+    border-top: var(--border-width, 1px) solid var(--color-border);
+  }
+
+  /*
+   * Keep collapsible activity/thinking triggers and tool-call groups strictly bounded inside the
+   * chat column max-width so long single-line Thinking previews truncate cleanly with ellipsis
+   * instead of expanding past the message bubble's right edge.
+   */
+  .sk-activity-group,
+  .sk-thinking-disclosure,
+  .sk-tool-call-group {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    --sk-connector-indent: var(--spacing-6);
+    --sk-connector-x: calc(var(--spacing-2) - var(--sk-connector-stroke) / 2);
+    --sk-connector-width: var(--spacing-3);
+    --sk-connector-radius: var(--radius-element);
+    --sk-connector-stroke: var(--border-width, 1px);
+    --sk-connector-color: var(--color-border-emphasized);
+    --sk-connector-row-mid: calc(var(--spacing-3) + 1px);
+  }
+
+  .sk-activity-group .astryx-collapsible-trigger,
+  .sk-thinking-disclosure .astryx-collapsible-trigger {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .sk-activity-group .astryx-collapsible-trigger > span:last-child,
+  .sk-thinking-disclosure .astryx-collapsible-trigger > span:last-child {
+    min-width: 0;
+    flex: 1 1 0%;
+    overflow: hidden;
+  }
+
+  /*
+   * Organize `ChatToolCalls` group headers to match `ActivityGroup` and `ThinkingDisclosure`:
+   * - Place the disclosure chevron at the start (`>` collapsed, `v` expanded) aligned on the
+   *   exact same vertical axis as the curved branch connectors below it.
+   * - Normalize the wrench icon to the crisp `xsm` (14px) visual scale and secondary tone used
+   *   by surrounding `Brain` / `CheckCircle2` icons, and clear redundant top margin when nested
+   *   inside an `ActivityGroup` branch.
+   */
+  .sk-activity-branch-item .astryx-chat-tool-calls {
+    margin-block-start: 0;
+  }
+
+  .sk-tool-call-group {
+    --sk-connector-x: calc(var(--spacing-2) - var(--sk-connector-stroke) / 2);
+  }
+
+  .sk-tool-call-group .astryx-chat-tool-calls > [role="button"][aria-controls] > span:last-child {
+    order: -1;
+    width: 16px;
+    height: 16px;
+  }
+
+  .sk-tool-call-group .astryx-chat-tool-calls > [role="button"][aria-controls] > span:last-child .astryx-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 1rem;
+  }
+
+  .sk-tool-call-group
+    .astryx-chat-tool-calls
+    > [role="button"][aria-controls][aria-expanded="false"]
+    > span:last-child
+    .astryx-icon {
+    transform: rotate(-90deg);
+  }
+
+  .sk-tool-call-group
+    .astryx-chat-tool-calls
+    > [role="button"][aria-controls][aria-expanded="true"]
+    > span:last-child
+    .astryx-icon {
+    transform: rotate(0deg);
+  }
+
+  .sk-tool-call-group .astryx-chat-tool-calls > [role="button"][aria-controls] .astryx-icon:has(> .lucide-wrench) {
+    width: 14px;
+    height: 14px;
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+
+  .sk-tool-call-group .astryx-chat-tool-calls .lucide-wrench {
+    stroke-width: 1.75;
+  }
+
+  /*
+   * Keep tool function names (e.g. `write`, `edit`, `read`, `bash`, `web_search`, `update_steps`)
+   * fully readable instead of shrinking down to 4ch (`wri...`) when paired with long file paths;
+   * let the trailing target label absorb horizontal truncation instead.
+   */
+  .sk-tool-call-group .astryx-chat-tool-calls > [role="button"][aria-controls][aria-expanded="false"] > span:nth-child(2),
+  .sk-tool-call-group .astryx-chat-tool-calls > div:not([id]) > span:nth-child(2),
+  .sk-tool-call-group .astryx-chat-tool-calls > div:not([id]) > [role="button"] > span:nth-child(2),
+  .sk-tool-call-group .astryx-chat-tool-calls > div[id] > div > div > div > span:nth-child(2),
+  .sk-tool-call-group .astryx-chat-tool-calls > div[id] > div > div > div > [role="button"] > span:nth-child(2) {
+    flex-shrink: 0;
+    max-width: 20ch;
+    color: var(--color-text-primary);
+  }
+
+  .sk-tool-call-detail {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sk-tool-call-image-card {
+    max-width: 100%;
+  }
+
+  .sk-tool-call-image-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    border: var(--border-width, 1px) solid var(--color-border);
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-primary);
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .sk-tool-call-image-trigger:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .sk-tool-call-image-img {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /*
+   * Curved vertical branch connectors for:
+   * 1. Multi-step `ActivityGroup` branches (interleaved thinking disclosures & tool-call groups)
+   * 2. Expanded `ToolCallGroup` (`ChatToolCalls`) rows
+   * 3. Expanded `ThinkingDisclosure` markdown bodies
+   *
+   * Aligns the vertical trunk cleanly beneath the parent chevron/wrench icon, anchors each curved
+   * elbow to the child header's vertical center (even when inline CodeBlocks or thought bodies
+   * expand beneath it), and terminates cleanly on `:last-child` with zero overhang.
+   */
+  .sk-activity-branch-list > .sk-activity-branch-item,
+  .sk-tool-call-group .astryx-chat-tool-calls > div[id] > div > div > * {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline-start: var(--sk-connector-indent);
+    box-sizing: border-box;
+  }
+
+  .sk-activity-branch-list > .sk-activity-branch-item::after,
+  .sk-tool-call-group .astryx-chat-tool-calls > div[id] > div > div > *::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--sk-connector-x);
+    top: 0;
+    bottom: -2px;
+    width: var(--sk-connector-stroke);
+    background-color: var(--sk-connector-color);
+    pointer-events: none;
+  }
+
+  .sk-activity-branch-list > .sk-activity-branch-item:has(> .sk-thinking-disclosure) {
+    --sk-connector-row-mid: var(--spacing-4);
+  }
+
+  .sk-activity-branch-list > .sk-activity-branch-item:has(> .sk-resolved-question-card),
+  .sk-activity-branch-list > .sk-activity-branch-item:has(> .sk-resolved-permission-card) {
+    --sk-connector-row-mid: var(--spacing-6);
+  }
+
+  .sk-activity-branch-list > .sk-activity-branch-item > .astryx-chat-system-message {
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  .sk-activity-branch-list > .sk-activity-branch-item::before,
+  .sk-tool-call-group .astryx-chat-tool-calls > div[id] > div > div > *::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--sk-connector-x);
+    top: calc(var(--sk-connector-row-mid) + var(--sk-connector-stroke) / 2 - var(--sk-connector-radius) - 1px);
+    width: var(--sk-connector-width);
+    height: calc(var(--sk-connector-radius) + 1px);
+    border-inline-start: var(--sk-connector-stroke) solid var(--sk-connector-color);
+    border-bottom: var(--sk-connector-stroke) solid var(--sk-connector-color);
+    border-end-start-radius: var(--sk-connector-radius);
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  .sk-activity-branch-list > .sk-activity-branch-item:last-child::after,
+  .sk-tool-call-group .astryx-chat-tool-calls > div[id] > div > div > *:last-child::after {
+    display: none;
+  }
+
+  .sk-activity-branch-list > .sk-activity-branch-item:last-child::before,
+  .sk-tool-call-group .astryx-chat-tool-calls > div[id] > div > div > *:last-child::before {
+    top: 0;
+    height: calc(var(--sk-connector-row-mid) + var(--sk-connector-stroke) / 2);
+  }
+
+  .sk-thinking-disclosure .astryx-collapsible-content > div,
+  .sk-tool-call-group .astryx-chat-tool-calls div[id]:has(> .sk-tool-call-detail) {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline-start: var(--sk-connector-indent);
+    box-sizing: border-box;
+  }
+
+  .sk-thinking-disclosure .astryx-collapsible-content > div::before,
+  .sk-tool-call-group .astryx-chat-tool-calls div[id]:has(> .sk-tool-call-detail)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--sk-connector-x);
+    top: 0;
+    width: var(--sk-connector-width);
+    border-inline-start: var(--sk-connector-stroke) solid var(--sk-connector-color);
+    border-bottom: var(--sk-connector-stroke) solid var(--sk-connector-color);
+    border-end-start-radius: var(--sk-connector-radius);
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  .sk-thinking-disclosure .astryx-collapsible-content > div::before {
+    height: calc(
+      100% - var(--text-body-size, 0.875rem) * var(--text-body-leading, 1.4286) / 2 + var(--sk-connector-stroke) / 2
+    );
+  }
+
+  .sk-tool-call-group .astryx-chat-tool-calls div[id]:has(> .sk-tool-call-detail)::before {
+    width: calc(var(--sk-connector-indent) - var(--sk-connector-x) + var(--radius-element));
+    height: calc(100% - var(--spacing-2) - var(--spacing-1-5));
+  }
+
+  /*
+   * Keep nested TreeList hover/active pill backgrounds cleanly to the right of their parent's
+   * vertical guide line instead of extending across it. The parent guide sits at
+   * `nestedLevel * --tree-list-indent` (centered under the parent chevron); shifting the row box
+   * past it by `--spacing-1` while subtracting the same offset from `indentedContent` trims only
+   * the row pill and preserves exact chevron, icon, and deeper guide-line alignment.
+   */
+  .astryx-tree-list[data-variant="lineGuides"] [role="treeitem"][data-tree-level="2"] {
+    --sk-tree-guide-offset: var(--tree-list-indent);
+  }
+
+  .astryx-tree-list[data-variant="lineGuides"] [role="treeitem"][data-tree-level="3"] {
+    --sk-tree-guide-offset: calc(var(--tree-list-indent) * 2);
+  }
+
+  .astryx-tree-list[data-variant="lineGuides"] [role="treeitem"][data-tree-level="4"] {
+    --sk-tree-guide-offset: calc(var(--tree-list-indent) * 3);
+  }
+
+  .astryx-tree-list[data-variant="lineGuides"]
+    [role="treeitem"][data-tree-level]:not([data-tree-level="1"])
+    > div
+    > .astryx-tree-list-item {
+    margin-inline-start: calc(var(--sk-tree-guide-offset, var(--tree-list-indent)) + var(--spacing-1));
+    padding-inline-start: var(--spacing-1);
+  }
+
+  .astryx-tree-list[data-variant="lineGuides"]
+    [role="treeitem"][data-tree-level]:not([data-tree-level="1"])
+    > div
+    > .astryx-tree-list-item
+    > div {
+    padding-inline-start: calc(var(--_tree-indent, 0px) - var(--sk-tree-guide-offset, var(--tree-list-indent)));
+  }
+
+  /*
+   * Domain-grouped ERD entity trees are strictly 2-level (domain folder -> leaf table), so
+   * level-2 leaf rows do not need the extra chevron-column reserve inside the trimmed pill.
+   * Matching `.astryx-tree-list.sk-erd-entity-tree` specificity ensures this overrides the
+   * generic nested-tree rule above: the row pill sits cleanly past the guide line while the
+   * table icon stays indented slightly inside its parent domain folder with compact vertical
+   * padding for 2-line rows.
+   */
+  .astryx-tree-list.sk-erd-entity-tree[data-variant="lineGuides"]
+    [role="treeitem"][data-tree-level="2"]
+    > div
+    > .astryx-tree-list-item {
+    margin-inline-start: calc(var(--sk-tree-guide-offset, var(--tree-list-indent)) + var(--spacing-2));
+    padding-block: var(--spacing-0-5);
+  }
+
+  .astryx-tree-list.sk-erd-entity-tree[data-variant="lineGuides"]
+    [role="treeitem"][data-tree-level="2"]
+    > div
+    > .astryx-tree-list-item
+    > div {
+    padding-inline-start: var(--spacing-2);
+  }
+
+  .astryx-tree-list.sk-erd-entity-tree[data-variant="lineGuides"]
+    [role="treeitem"][data-tree-level="2"]
+    .astryx-tree-list-item
+    button {
+    line-height: 1.25;
+  }
+
+  .astryx-tree-list.sk-erd-entity-tree[data-variant="lineGuides"]
+    [role="treeitem"][data-tree-level="2"]
+    .astryx-tree-list-item-label,
+  .astryx-tree-list.sk-erd-entity-tree[data-variant="lineGuides"]
+    [role="treeitem"][data-tree-level="2"]
+    .astryx-tree-list-item-label + span {
+    line-height: 1.25;
+  }
+
+  /* Keep System Design catalog row subtitles single-line with ellipsis at narrow rail widths. */
+  .astryx-tree-list.sk-sd-catalog-tree .astryx-tree-list-item-label + span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+
+  /*
+   * Keep ERD Sub-Diagram rows visually calm: show the per-row overflow trigger on
+   * hover, keyboard focus, active row, or while its menu is open.
+   */
+  .sk-erd-diagram-list .sk-erd-diagram-row-actions {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .sk-erd-diagram-list li:hover .sk-erd-diagram-row-actions,
+  .sk-erd-diagram-list li:focus-within .sk-erd-diagram-row-actions,
+  .sk-erd-diagram-list [aria-current="true"] .sk-erd-diagram-row-actions,
+  .sk-erd-diagram-list .sk-erd-diagram-row-actions:has([aria-expanded="true"]) {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .sk-erd-diagram-list .sk-erd-diagram-row-actions {
+      opacity: 1;
+    }
+  }
+
+  /*
+   * Settings dialog shell, rows, sticky close control, and miniature theme previews
+   * following the Astryx `settings-dialog` template (without requiring a StyleX compiler).
+   */
+  .sk-settings-shell {
+    height: min(680px, calc(100dvh - 2rem));
+  }
+
+  .sk-settings-shell .astryx-side-nav {
+    flex-shrink: 0;
+  }
+
+  .sk-settings-shell .astryx-side-nav-section {
+    padding-block: var(--spacing-2);
+  }
+
+  .sk-settings-close-anchor {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    height: 0;
+  }
+
+  .sk-settings-close-backing {
+    display: flex;
+    background-color: var(--color-background-surface);
+    border-radius: var(--radius-element);
+  }
+
+  .sk-settings-panel {
+    container-type: inline-size;
+    container-name: settings-panel;
+  }
+
+  .sk-settings-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  .sk-settings-text-column {
+    max-width: 420px;
+  }
+
+  .sk-settings-control {
+    flex-shrink: 0;
+  }
+
+  .sk-settings-control:has(input[type="text"], input[type="password"]) {
+    width: min(45%, 18rem);
+  }
+
+  @container settings-panel (max-width: 480px) {
+    .sk-settings-line {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--spacing-2);
+    }
+
+    .sk-settings-text-column {
+      max-width: none;
+    }
+
+    .sk-settings-control:has(input[type="text"], input[type="password"]) {
+      width: 100%;
+    }
+  }
+
+  .sk-settings-preview-inert {
+    pointer-events: none;
+  }
+
+  .sk-settings-preview-clip {
+    overflow: hidden;
+    border-radius: var(--radius-element);
+  }
+
+  .sk-settings-preview-muted {
+    background-color: var(--color-background-muted);
+  }
+
+  .sk-settings-preview-content {
+    background-color: var(--color-background-surface);
+  }
+
+  .sk-settings-preview-bar {
+    height: 4px;
+    width: 50%;
+    border-radius: var(--radius-full);
+    background-color: var(--color-border-emphasized);
+  }
+
+  .sk-settings-preview-bar--wide {
+    width: 66%;
+  }
+
+  .sk-harnesses-registry-list {
+    max-height: 22rem;
+    overflow-y: auto;
+  }
+
+  /* ERD Code IDE view */
+  .sk-erd-code-surface {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background-color: var(--color-background-surface);
+  }
+
+  .sk-erd-code-surface > div {
+    min-height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .sk-erd-code-editor-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    background-color: var(--color-background-surface);
+  }
+
+  .sk-erd-code-gutter {
+    flex-shrink: 0;
+    min-width: 3.25rem;
+    padding: var(--spacing-3) var(--spacing-2);
+    border-inline-end: 1px solid var(--color-border);
+    background-color: var(--color-background-body);
+    color: var(--color-text-secondary);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: right;
+    user-select: none;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sk-erd-code-textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--spacing-3) var(--spacing-4);
+    border: 0;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    tab-size: 2;
+    overflow: auto;
+  }
+
+  /* Ensure Astryx ContextMenu's trigger wrapper stretches across the full interactive canvas viewport
+   * without touching its sibling inline `[popover]` layer (which must keep browser popover sizing & hiding). */
+  .sk-diagram-context-menu-host > div:not([popover]) {
+    flex: 1;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Allow the System Design AI agent composer to stretch cleanly when resized vertically. */
+  .sk-sd-composer-resizable {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sk-sd-composer-resizable > div,
+  .sk-sd-composer-resizable .astryx-chat-composer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Scenario Presentation bottom explainer & clickable beat progress strip */
+  .sk-sd-explainer-progress {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .sk-sd-explainer-beat-btn {
+    flex: 1;
+    height: 6px;
+    min-width: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-border-emphasized) 72%, transparent);
+    cursor: pointer;
+    transition: background-color 140ms ease, transform 140ms ease;
+  }
+
+  .sk-sd-explainer-beat-btn:hover {
+    background: color-mix(in srgb, var(--color-data-categorical-blue) 55%, var(--color-border-emphasized));
+    transform: scaleY(1.25);
+  }
+
+  .sk-sd-explainer-beat-btn--completed {
+    background: color-mix(in srgb, var(--color-data-categorical-blue) 48%, transparent);
+  }
+
+  .sk-sd-explainer-beat-btn--active {
+    background: var(--color-data-categorical-blue);
+    transform: scaleY(1.25);
+  }
+
+  .sk-sd-explainer-beat-btn:focus-visible {
+    outline: 2px solid var(--color-data-categorical-blue);
+    outline-offset: 2px;
+  }
+
+  /* Floating top-right workspace panel reopen control when the right Spec/Agent/Skills panel is collapsed. */
+  .sk-chat-workspace-stage {
+    position: relative;
+    container-type: inline-size;
+    container-name: sk-chat-stage;
+  }
+
+  .sk-chat-panel-float {
+    position: absolute;
+    inset-block-start: var(--spacing-3);
+    inset-inline-end: var(--spacing-4);
+    z-index: 2;
+  }
+
+  /*
+   * Vertical conversation turn step rail (left margin minimap + hover jump index).
+   * Anchored outside ChatLayout's scroll viewport inside `.sk-chat-workspace-stage`
+   * so it stays stationary while scrolling and never inflates scrollHeight.
+   */
+  .sk-step-rail {
+    /* Widest bar footprint (hovered state); ticks reserve it so hover never resizes the rail. */
+    --sk-step-rail-bar-max: 18px;
+    position: absolute;
+    inset-inline-start: var(--spacing-3);
+    inset-block-start: 44%;
+    transform: translateY(-50%);
+    z-index: 20;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+  }
+
+  .sk-step-rail-track {
+    list-style: none;
+    margin: 0;
+    padding: var(--spacing-1) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-height: min(300px, calc(100dvh - 260px));
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .sk-step-rail-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sk-step-rail-tick-row {
+    display: flex;
+  }
+
+  .sk-step-rail-tick {
+    appearance: none;
+    border: 0;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-1) var(--spacing-1-5);
+    border-radius: var(--radius-element);
+    /*
+     * Reserve room for the expanded hover bar so the rail keeps a constant width.
+     * The popover is anchored to the rail's inline-end edge, so without this every
+     * hover change resizes the rail mid-transition and jitters the popover sideways.
+     */
+    inline-size: calc(var(--sk-step-rail-bar-max) + var(--spacing-1-5) * 2);
+  }
+
+  .sk-step-rail-tick:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+  }
+
+  .sk-step-rail-bar {
+    display: block;
+    width: 14px;
+    height: 3px;
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--color-text-secondary) 34%, transparent);
+    transition:
+      width var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .sk-step-rail-tick[data-visible="true"] .sk-step-rail-bar {
+    background-color: color-mix(in srgb, var(--color-text-primary) 78%, transparent);
+  }
+
+  .sk-step-rail-tick[data-primary="true"] .sk-step-rail-bar {
+    background-color: var(--color-text-primary);
+  }
+
+  .sk-step-rail-tick[data-hovered="true"] .sk-step-rail-bar,
+  .sk-step-rail-tick:hover .sk-step-rail-bar {
+    width: var(--sk-step-rail-bar-max);
+    background-color: var(--color-text-primary);
+  }
+
+  .sk-step-rail-tick[data-live="true"][data-visible="true"] .sk-step-rail-bar,
+  .sk-step-rail-tick[data-live="true"][data-hovered="true"] .sk-step-rail-bar {
+    background-color: var(--color-accent);
+  }
+
+  .sk-step-rail-popover {
+    position: absolute;
+    inset-inline-start: 100%;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    padding-inline-start: var(--spacing-2);
+    z-index: 21;
+    animation: sk-step-rail-popover-in var(--duration-fast) var(--ease-entrance) both;
+  }
+
+  @keyframes sk-step-rail-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-50%) translateX(calc(var(--spacing-1) * -1));
+    }
+  }
+
+  .sk-step-rail-popover-card {
+    width: min(272px, calc(100cqi - 56px));
+    background-color: var(--color-background-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-container);
+    box-shadow: var(--shadow-high);
+    overflow: hidden;
+  }
+
+  .sk-step-rail-popover-header {
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .sk-step-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--spacing-1);
+    max-height: min(320px, 52dvh);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-0-5);
+  }
+
+  .sk-step-rail-list-item {
+    display: flex;
+  }
+
+  .sk-step-rail-item {
+    appearance: none;
+    border: 0;
+    margin: 0;
+    width: 100%;
+    text-align: start;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+    padding: var(--spacing-1-5) var(--spacing-2);
+    border-radius: var(--radius-element);
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .sk-step-rail-item[data-visible="true"] {
+    background-color: color-mix(in srgb, var(--color-background-muted) 65%, transparent);
+  }
+
+  .sk-step-rail-item[data-hovered="true"],
+  .sk-step-rail-item:hover {
+    background-color: var(--color-background-muted);
+  }
+
+  .sk-step-rail-item:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .sk-step-rail-item-indicator {
+    flex-shrink: 0;
+    width: 3px;
+    height: 14px;
+    margin-block-start: 2px;
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--color-text-secondary) 26%, transparent);
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .sk-step-rail-item[data-visible="true"] .sk-step-rail-item-indicator {
+    background-color: var(--color-text-primary);
+  }
+
+  .sk-step-rail-item[data-hovered="true"] .sk-step-rail-item-indicator,
+  .sk-step-rail-item:hover .sk-step-rail-item-indicator {
+    background-color: var(--color-accent);
+  }
+
+  .sk-step-rail-item-index {
+    flex-shrink: 0;
+    min-width: 1.25em;
+    font-size: var(--font-size-xsm, 12px);
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sk-step-rail-item-label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sk-step-rail-live-dot {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    margin-block-start: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+  }
+
+  /* Brief visual cue on the target user message after jumping from the step rail. */
+  .astryx-chat-message[data-turn-highlight="true"] .astryx-chat-message-bubble {
+    animation: sk-turn-jump-highlight 900ms var(--ease-standard);
+  }
+
+  @keyframes sk-turn-jump-highlight {
+    0% {
+      box-shadow: 0 0 0 2px var(--color-accent);
+    }
+    100% {
+      box-shadow: 0 0 0 2px transparent;
+    }
+  }
+
+  /* Hide the step rail in narrow side panels so messages keep full reading width. */
+  @container sk-chat-stage (max-width: 440px) {
+    .sk-step-rail {
+      display: none;
+    }
+  }
+
+  /*
+   * Prevent any overlap with assistant avatars/text when messages start near the left edge
+   * (fill/compact modes, or centered modes when the stage narrows near their column max-width).
+   */
+  @container sk-chat-stage (min-width: 441px) {
+    .sk-chat-workspace-stage:has(.sk-step-rail):has(.astryx-chat-layout[data-density="compact"]) .sk-step-rail,
+    .sk-chat-workspace-stage:has(.sk-step-rail):has(.astryx-chat-layout[data-density="balanced"]:not(.sk-chat-wide))
+      .sk-step-rail {
+      inset-inline-start: var(--spacing-1);
+    }
+
+    .sk-chat-workspace-stage:has(.sk-step-rail)
+      .astryx-chat-layout[data-density="compact"]
+      .astryx-chat-message-list,
+    .sk-chat-workspace-stage:has(.sk-step-rail)
+      .astryx-chat-layout[data-density="balanced"]:not(.sk-chat-wide)
+      .astryx-chat-message-list {
+      padding-inline-start: var(--spacing-7);
+    }
+  }
+
+  @container sk-chat-stage (min-width: 441px) and (max-width: 896px) {
+    .sk-chat-workspace-stage:has(.sk-step-rail):has(.astryx-chat-layout[data-density="spacious"]) .sk-step-rail {
+      inset-inline-start: var(--spacing-1);
+    }
+
+    .sk-chat-workspace-stage:has(.sk-step-rail)
+      .astryx-chat-layout[data-density="spacious"]
+      .astryx-chat-message-list {
+      padding-inline-start: var(--spacing-7);
+    }
+  }
+
+  @container sk-chat-stage (min-width: 441px) and (max-width: 1136px) {
+    .sk-chat-workspace-stage:has(.sk-step-rail):has(.astryx-chat-layout.sk-chat-wide) .sk-step-rail {
+      inset-inline-start: var(--spacing-1);
+    }
+
+    .sk-chat-workspace-stage:has(.sk-step-rail) .astryx-chat-layout.sk-chat-wide .astryx-chat-message-list {
+      padding-inline-start: var(--spacing-7);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-erd-edge-wire,
+    .sk-sd-explainer-beat-btn,
+    .sk-step-rail-bar,
+    .sk-step-rail-item,
+    .sk-step-rail-item-indicator {
+      transition: none;
+    }
+
+    .sk-step-rail-popover,
+    .astryx-chat-message[data-turn-highlight="true"] .astryx-chat-message-bubble {
+      animation: none;
+    }
+  }
+}
+
+@layer app {
+  /* Spaces read-aloud synchronized annotation: highlight only the active spoken word, behind the text. */
+  ::highlight(sk-speech-focus-word) {
+    background-color: var(--color-accent-muted);
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    color: inherit;
+  }
+
+  /* Floating, draggable Spaces read-aloud control usable anywhere over the page. */
+  .sk-read-aloud-float {
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    box-sizing: border-box;
+    min-width: 210px;
+    max-width: min(340px, calc(100vw - var(--spacing-4)));
+    padding: var(--spacing-2);
+    border: var(--border-width, 1px) solid var(--color-border);
+    border-radius: var(--radius-container);
+    background-color: var(--color-background-surface);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-high);
+  }
+
+  .sk-read-aloud-float--default {
+    inset-block-end: var(--spacing-4);
+    inset-inline-end: var(--spacing-4);
+  }
+
+  .sk-read-aloud-float--dragging {
+    border-color: var(--color-accent);
+    box-shadow:
+      var(--shadow-high),
+      0 0 0 1px var(--color-accent);
+  }
+
+  .sk-read-aloud-float__main {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+
+  .sk-read-aloud-float__handle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-1);
+    border: 0;
+    border-radius: var(--radius-full);
+    background-color: transparent;
+    color: var(--color-icon-secondary);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .sk-read-aloud-float__handle:hover {
+    background-color: var(--color-background-muted);
+  }
+
+  .sk-read-aloud-float__handle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: var(--spacing-0-5);
+  }
+
+  .sk-read-aloud-float--dragging .sk-read-aloud-float__handle {
+    cursor: grabbing;
+  }
+
+  .sk-read-aloud-float__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    padding-block-start: var(--spacing-2);
+    border-top: var(--border-width, 1px) solid var(--color-border);
+  }
+
+  /* Circular reading activity animation shared by reply and Spaces read-aloud controls. */
+  .sk-speech-reading-indicator {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-4);
+    height: var(--spacing-4);
+  }
+
+  .sk-speech-reading-indicator::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: calc(var(--border-width, 1px) * 1.5) solid var(--color-accent);
+    border-top-color: transparent;
+    border-radius: var(--radius-full);
+    animation: sk-speech-reading-spin 0.9s linear infinite;
+  }
+
+  .sk-speech-reading-indicator::after {
+    content: "";
+    width: 38%;
+    height: 38%;
+    border-radius: var(--radius-full);
+    background-color: var(--color-accent);
+    animation: sk-speech-reading-pulse 1.1s ease-in-out infinite;
+  }
+
+  @keyframes sk-speech-reading-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes sk-speech-reading-pulse {
+    0%,
+    100% {
+      transform: scale(0.65);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-speech-reading-indicator::before,
+    .sk-speech-reading-indicator::after {
+      animation: none;
+    }
+  }
+
+  /* Cross-harness delegated sub-agent panel, side-by-side inspection pane, sidebar tree, and inline tool card. */
+  .sk-delegated-panel-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .sk-delegated-task-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 8px;
+    border-radius: var(--radius-element);
+    border: var(--border-width, 1px) solid transparent;
+    background-color: transparent;
+    text-align: left;
+    transition:
+      background-color var(--duration-fast, 120ms) ease,
+      border-color var(--duration-fast, 120ms) ease;
+  }
+
+  .sk-delegated-task-row[role="button"] {
+    cursor: pointer;
+  }
+
+  .sk-delegated-task-row[role="button"]:hover {
+    background-color: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  }
+
+  .sk-delegated-task-row[role="button"]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .sk-delegated-task-row[data-selected="true"] {
+    background-color: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+
+  .sk-delegated-task-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background-color: var(--color-background-surface);
+    border: var(--border-width, 1px) solid var(--color-border);
+  }
+
+  .sk-delegated-task-body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .sk-delegated-task-title {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sk-delegated-task-trailing {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: opacity var(--duration-fast, 120ms) ease;
+  }
+
+  .sk-delegated-task-row[data-has-actions="true"]:hover .sk-delegated-task-trailing,
+  .sk-delegated-task-row[data-has-actions="true"]:focus-within .sk-delegated-task-trailing {
+    opacity: 0;
+  }
+
+  .sk-delegated-task-actions-overlay {
+    position: absolute;
+    inset-inline-end: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding-inline-start: 16px;
+    border-radius: var(--radius-element);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast, 120ms) ease;
+  }
+
+  .sk-delegated-task-row:hover .sk-delegated-task-actions-overlay,
+  .sk-delegated-task-row:focus-within .sk-delegated-task-actions-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (pointer: coarse) {
+    .sk-delegated-task-row[data-has-actions="true"] .sk-delegated-task-trailing {
+      opacity: 0;
+    }
+    .sk-delegated-task-actions-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  .sk-delegated-task-status-active {
+    color: var(--color-accent);
+  }
+
+  .sk-delegated-task-status-failed {
+    color: var(--color-text-error, var(--color-border-error));
+  }
+
+  .sk-delegated-task-meta {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sk-delegated-tree-child {
+    position: relative;
+    padding-inline-start: 18px;
+  }
+
+  .sk-delegated-tree-child::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 8px;
+    top: 0;
+    height: 55%;
+    width: 8px;
+    border-inline-start: var(--border-width, 1px) solid var(--color-border-emphasized);
+    border-bottom: var(--border-width, 1px) solid var(--color-border-emphasized);
+    border-end-start-radius: 4px;
+    pointer-events: none;
+  }
+
+  .sk-delegated-parent-bar {
+    padding: 6px 10px;
+    border: var(--border-width, 1px) solid var(--color-border);
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-surface);
+  }
+
+  .sk-delegated-panel-root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .sk-delegated-panel-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6px;
+  }
+
+  .sk-delegated-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-top: var(--border-width, 1px) solid var(--color-border);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sk-delegated-child-pane {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+  }
+
+  .sk-delegated-child-pane-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 4px 8px;
+    border-bottom: var(--border-width, 1px) solid var(--color-border);
+    background-color: var(--color-background-surface);
+  }
+
+  .sk-delegated-child-pane-title {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sk-delegated-child-pane-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 14px;
+  }
+
+  .sk-delegated-child-pane-composer {
+    flex-shrink: 0;
+    padding: 6px 12px 12px;
+  }
+
+  .sk-delegated-tool-card {
+    border: var(--border-width, 1px) solid var(--color-border);
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-surface);
+    padding: 10px 12px;
+  }
+
+  /* Inline main-chat card for delegated subagent completion/failure notices. */
+  .sk-chat-subagent-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: var(--border-width, 1px) solid var(--color-border);
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-surface);
+    text-align: left;
+    transition:
+      background-color var(--duration-fast, 120ms) ease,
+      border-color var(--duration-fast, 120ms) ease;
+  }
+
+  .sk-chat-subagent-notice[data-status="failed"] {
+    border-color: color-mix(in srgb, var(--color-border-error, #e5484d) 40%, var(--color-border));
+    background-color: color-mix(in srgb, var(--color-border-error, #e5484d) 4%, var(--color-background-surface));
+  }
+
+  .sk-chat-subagent-notice[data-clickable="true"] {
+    cursor: pointer;
+  }
+
+  .sk-chat-subagent-notice[data-clickable="true"]:hover {
+    border-color: var(--color-border-emphasized);
+    background-color: color-mix(in srgb, var(--color-accent) 5%, var(--color-background-surface));
+  }
+
+  .sk-chat-subagent-notice[data-clickable="true"]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .sk-chat-subagent-notice-header {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sk-chat-subagent-notice-title-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sk-chat-subagent-notice-harness {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .sk-chat-subagent-notice-trailing {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+
+  .sk-chat-subagent-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .sk-chat-subagent-status-completed,
+  .sk-chat-subagent-status-completed .astryx-text {
+    color: var(--color-text-success, var(--color-border-success, #30a46c));
+  }
+
+  .sk-chat-subagent-status.sk-delegated-task-status-failed .astryx-text {
+    color: var(--color-text-error, var(--color-border-error));
+  }
+
+  .sk-chat-subagent-notice-detail {
+    padding-inline-start: 32px;
+    min-width: 0;
+  }
+
+  .sk-chat-subagent-notice-detail-clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .sk-chat-subagent-notice-detail-full {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

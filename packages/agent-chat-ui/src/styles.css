@@ -1,0 +1,43 @@
+/*
+ * Self-contained visual state styles for agent-chat-ui.
+ * Uses design-system CSS custom properties with accessible fallbacks.
+ */
+
+/* Spinning ring around the composer's Stop button while an agent turn or background subagent runs. */
+.acu-working-ring {
+  position: relative;
+  display: inline-flex;
+  padding: var(--spacing-1, 4px);
+  border-radius: var(--radius-full, 9999px);
+}
+
+.acu-working-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full, 9999px);
+  border: 2px solid var(--color-accent-muted, rgba(37, 99, 235, 0.25));
+  border-top-color: var(--color-accent, #2563eb);
+  animation: acu-working-spin 0.9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes acu-working-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acu-working-ring::before {
+    animation: none;
+    border-color: var(--color-accent, #2563eb);
+  }
+}
+
+/* Drop target cue when dragging image files onto the agent composer. */
+.acu-composer-drop-active {
+  border-radius: var(--radius-container, 12px);
+  outline: calc(var(--border-width, 1px) * 2) dashed var(--color-accent, #2563eb);
+  outline-offset: var(--spacing-0-5, 2px);
+}

@@ -1,0 +1,52 @@
+{
+  "name": "speckit-rest",
+  "version": "0.2.0",
+  "description": "Localhost REST API that exposes the GitHub Spec Kit `specify` CLI and daily SDD operations over HTTP",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "nest build",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main.js",
+    "dev": "tsx src/main.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:cov": "vitest run --coverage",
+    "test:debug": "vitest --inspect-brk --no-file-parallelism"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "@kitlangton/hex": "^0.3.1",
+    "@nestjs/authentication": "^1.0.0",
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-fastify": "^12.6.3",
+    "@nestjs/throttler": "^6.8.0",
+    "@scalar/fastify-api-reference": "^1.85.0",
+    "@speckit-studio/sandbox-sdk": "workspace:*",
+    "@speckit-studio/specify-cli": "workspace:*",
+    "@speckit-studio/contracts": "workspace:*",
+    "fastify": "^5.12.8",
+    "kokoro-js": "1.2.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.0",
+    "@nestjs/schematics": "^12.0.0",
+    "@nestjs/testing": "^12.6.3"
+  }
+}

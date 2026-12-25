@@ -1,0 +1,53 @@
+{
+  "name": "@speckit-studio/contracts",
+  "version": "0.1.0",
+  "description": "Shared wire contracts (Zod schemas and inferred TypeScript types) for Spec Kit Studio services and clients",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./ide": {
+      "types": "./dist/ide/index.d.ts",
+      "import": "./dist/ide/index.js"
+    },
+    "./erd": {
+      "types": "./dist/erd/index.d.ts",
+      "import": "./dist/erd/index.js"
+    },
+    "./system-design": {
+      "types": "./dist/system-design/index.d.ts",
+      "import": "./dist/system-design/index.js"
+    },
+    "./rest": {
+      "types": "./dist/rest/index.d.ts",
+      "import": "./dist/rest/index.js"
+    },
+    "./acp": {
+      "types": "./dist/acp/index.d.ts",
+      "import": "./dist/acp/index.js"
+    },
+    "./sandbox": {
+      "types": "./dist/sandbox/index.d.ts",
+      "import": "./dist/sandbox/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

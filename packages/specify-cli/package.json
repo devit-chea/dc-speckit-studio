@@ -1,0 +1,30 @@
+{
+  "name": "@speckit-studio/specify-cli",
+  "version": "0.1.0",
+  "description": "Typed zero-dependency TypeScript wrapper for the GitHub Spec Kit `specify` CLI (registry, argument builder, shell-free runner, parsers, version check, SDD helpers, and stdio MCP bridge)",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "tools/cli-tree.json",
+    "tools/dump_cli.py"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dump-cli": "python3 tools/dump_cli.py > tools/cli-tree.json",
+    "test:live": "SPECIFY_PYTHON=${SPECIFY_PYTHON:?set SPECIFY_PYTHON to the python that has specify_cli installed} vitest run"
+  }
+}
