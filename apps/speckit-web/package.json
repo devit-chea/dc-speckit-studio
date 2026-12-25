@@ -27,7 +27,7 @@
     "@speckit-studio/contracts": "workspace:*",
     "@stylexjs/stylex": "^0.19.2",
     "elkjs": "^0.12.2",
-    "lucide-react": "^0.511.0",
+    "lucide-react": "^1.94.0",
     "mermaid": "^12.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
