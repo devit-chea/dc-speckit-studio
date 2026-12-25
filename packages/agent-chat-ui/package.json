@@ -27,8 +27,8 @@
     "react": ">=18.0.0"
   },
   "devDependencies": {
-    "@astryxdesign/core": "^0.7.17",
-    "@astryxdesign/theme-neutral": "^0.7.17",
+    "@astryxdesign/core": "^0.7.35",
+    "@astryxdesign/theme-neutral": "^0.7.35",
     "@types/react": "^19.1.2",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",

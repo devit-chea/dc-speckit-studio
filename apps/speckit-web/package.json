@@ -15,12 +15,12 @@
     "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
   },
   "dependencies": {
-    "@astryxdesign/cli": "^0.7.17",
-    "@astryxdesign/core": "^0.7.17",
-    "@astryxdesign/theme-neutral": "^0.7.17",
-    "@dagrejs/dagre": "3.1.4",
+    "@astryxdesign/cli": "^0.7.35",
+    "@astryxdesign/core": "^0.7.35",
+    "@astryxdesign/theme-neutral": "^0.7.35",
+    "@dagrejs/dagre": "3.1.5",
     "@pierre/diffs": "^1.7.3",
-    "@pierre/trees": "^1.3.0",
+    "@pierre/trees": "^1.4.0",
     "@speckit-studio/agent-chat-ui": "workspace:*",
     "@speckit-studio/canvas-graph": "workspace:*",
     "@speckit-studio/client": "workspace:*",

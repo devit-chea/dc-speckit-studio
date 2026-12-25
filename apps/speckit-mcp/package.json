@@ -22,7 +22,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@speckit-studio/client": "workspace:*",
     "@speckit-studio/contracts": "workspace:*",
     "zod": "^4.6.7"
