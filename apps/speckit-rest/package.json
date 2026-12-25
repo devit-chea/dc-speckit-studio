@@ -26,7 +26,7 @@
     "test:debug": "vitest --inspect-brk --no-file-parallelism"
   },
   "dependencies": {
-    "@huggingface/transformers": "3.8.1",
+    "@huggingface/transformers": "4.3.2",
     "@kitlangton/hex": "^0.3.1",
     "@nestjs/authentication": "^1.0.0",
     "@nestjs/common": "^12.6.3",
